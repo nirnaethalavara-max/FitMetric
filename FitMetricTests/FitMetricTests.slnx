@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../FitMetricApp/FitMetricApp.csproj" />
+  <Project Path="FitMetricTests.csproj" />
+</Solution>

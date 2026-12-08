@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitMetricApp.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label Text="Разлік працэнта тлушчу" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <Label Text="Ваш пол:" FontSize="16" />
+
+            <Picker x:Name="GenderPicker" SelectedIndexChanged="OnGenderChanged">
+                <Picker.Items>
+                    <x:String>Мужчына</x:String>
+                    <x:String>Жанчына</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Entry x:Name="HeightEntry" Placeholder="Рост (см)" Keyboard="Numeric" />
+            <Entry x:Name="NeckEntry" Placeholder="Аб'ём шыі (см)" Keyboard="Numeric" />
+            <Entry x:Name="WaistEntry" Placeholder="Аб'ём таліі (см)" Keyboard="Numeric" />
+            <Entry x:Name="HipEntry" Placeholder="Аб'ём сцёгнаў (см)" Keyboard="Numeric" IsVisible="False" />
+
+            <Button Text="Разлічыць" 
+                    Clicked="OnCalculateClicked" 
+                    HeightRequest="50" 
+                    FontSize="18" 
+                    FontAttributes="Bold" />
+
+            <Border StrokeShape="RoundRectangle 12" 
+                    StrokeThickness="1" 
+                    Stroke="LightGray" 
+                    Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="ResultLabel" 
+                           Text="Увядзіце дадзеныя і націсніце кнопку" 
+                           FontSize="18" 
+                           HorizontalOptions="Center" 
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="AdviceLabel" 
+                           Text="" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center" 
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
