@@ -146,5 +146,24 @@
 	<data name="AdviceNormal" xml:space="preserve">
     <value>Ваша форма ў межах нормы!</value>
   </data>
+	<data name="TabCalculator" xml:space="preserve">
+    <value>Калькулятар</value>
+  </data>
+	<data name="TabHistory" xml:space="preserve">
+    <value>Прагрэс і гісторыя</value>
+  </data>
+	<data name="ChartTitle" xml:space="preserve">
+    <value>Дынаміка працэнта тлушчу (%)</value>
+  </data>
+	<data name="HistoryTitle" xml:space="preserve">
+    <value>Гісторыя замераў</value>
+  </data>
+	<data name="NoDataText" xml:space="preserve">
+    <value>Пакуль няма захаваных замераў.</value>
+  </data>
+	<data name="DeleteButton" xml:space="preserve">
+    <value>Выдаліць</value>
+  </data>
+
 
 </root>

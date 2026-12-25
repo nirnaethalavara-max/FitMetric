@@ -88,11 +88,29 @@ namespace FitMetricApp.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Body Fat Dynamics (%).
+        /// </summary>
+        public static string ChartTitle {
+            get {
+                return ResourceManager.GetString("ChartTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter data and press the button.
         /// </summary>
         public static string DefaultResult {
             get {
                 return ResourceManager.GetString("DefaultResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        public static string DeleteButton {
+            get {
+                return ResourceManager.GetString("DeleteButton", resourceCulture);
             }
         }
         
@@ -160,6 +178,15 @@ namespace FitMetricApp.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Measurement History.
+        /// </summary>
+        public static string HistoryTitle {
+            get {
+                return ResourceManager.GetString("HistoryTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Male.
         /// </summary>
         public static string Male {
@@ -178,6 +205,15 @@ namespace FitMetricApp.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No saved measurements yet..
+        /// </summary>
+        public static string NoDataText {
+            get {
+                return ResourceManager.GetString("NoDataText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Body Fat Calculator.
         /// </summary>
         public static string PageTitle {
@@ -192,6 +228,24 @@ namespace FitMetricApp.Strings {
         public static string ResultFormat {
             get {
                 return ResourceManager.GetString("ResultFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Calculator.
+        /// </summary>
+        public static string TabCalculator {
+            get {
+                return ResourceManager.GetString("TabCalculator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progress &amp; History.
+        /// </summary>
+        public static string TabHistory {
+            get {
+                return ResourceManager.GetString("TabHistory", resourceCulture);
             }
         }
         

@@ -165,5 +165,24 @@
 	<data name="AdviceNormal" xml:space="preserve">
     <value>Your shape is within normal limits!</value>
   </data>
+	<data name="TabCalculator" xml:space="preserve">
+    <value>Calculator</value>
+  </data>
+	<data name="TabHistory" xml:space="preserve">
+    <value>Progress &amp; History</value>
+  </data>
+	<data name="ChartTitle" xml:space="preserve">
+    <value>Body Fat Dynamics (%)</value>
+  </data>
+	<data name="HistoryTitle" xml:space="preserve">
+    <value>Measurement History</value>
+  </data>
+	<data name="NoDataText" xml:space="preserve">
+    <value>No saved measurements yet.</value>
+  </data>
+	<data name="DeleteButton" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+
 
 </root>

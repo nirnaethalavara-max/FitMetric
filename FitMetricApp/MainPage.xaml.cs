@@ -5,16 +5,18 @@ namespace FitMetricApp;
 public partial class MainPage : ContentPage
 {
     private bool _isBelarusian = true;
+    private bool _isBusy = false;
     private readonly DatabaseService _dbService = new();
 
     public MainPage()
     {
         InitializeComponent();
 
-        // Пры запуску ставім беларускую мову і запаўняем спіс полу
-        LocalizationResourceManager.Instance.SetCulture(new CultureInfo("be"));
+        // Бярэм мову, якая зараз актыўная ў менеджары
+        _isBelarusian = LocalizationResourceManager.Instance.CurrentCulture.TwoLetterISOLanguageName == "be";
         UpdatePickerItems();
     }
+
 
     private void UpdatePickerItems()
     {
@@ -30,12 +32,14 @@ public partial class MainPage : ContentPage
         _isBelarusian = !_isBelarusian;
         var culture = new CultureInfo(_isBelarusian ? "be" : "en");
         LocalizationResourceManager.Instance.SetCulture(culture);
-        UpdatePickerItems();
 
-        // Скідаем тэкст выніку пры змене мовы
-        ResultLabel.Text = LocalizationResourceManager.Instance["DefaultResult"];
-        AdviceLabel.Text = "";
+        // Перазагружаем AppShell, каб імгненна пераклаліся ўсе ўкладкі на Windows і Android
+        if (Application.Current?.Windows.Count > 0)
+        {
+            Application.Current.Windows[0].Page = new AppShell();
+        }
     }
+
 
     private void OnGenderChanged(object? sender, EventArgs e)
     {
@@ -54,70 +58,81 @@ public partial class MainPage : ContentPage
 
     private async void OnCalculateClicked(object? sender, EventArgs e)
     {
-        bool isFemale = GenderPicker.SelectedIndex == 1;
+        // Абарона ад выпадковага двайнога кліку
+        if (_isBusy) return;
+        _isBusy = true;
 
-        if (!TryParseInput(HeightEntry.Text, out double height) ||
-            !TryParseInput(NeckEntry.Text, out double neck) ||
-            !TryParseInput(WaistEntry.Text, out double waist))
+        try
         {
-            ResultLabel.Text = LocalizationResourceManager.Instance["ErrorInvalidInput"];
-            AdviceLabel.Text = "";
-            return;
-        }
+            bool isFemale = GenderPicker.SelectedIndex == 1;
 
-        double fatPercent;
-        double hip = 0;
-
-        if (isFemale)
-        {
-            if (!TryParseInput(HipEntry.Text, out hip))
+            if (!TryParseInput(HeightEntry.Text, out double height) ||
+                !TryParseInput(NeckEntry.Text, out double neck) ||
+                !TryParseInput(WaistEntry.Text, out double waist))
             {
-                ResultLabel.Text = LocalizationResourceManager.Instance["ErrorEnterHip"];
+                ResultLabel.Text = LocalizationResourceManager.Instance["ErrorInvalidInput"];
                 AdviceLabel.Text = "";
                 return;
             }
-            fatPercent = MathCoreWrapper.FatPercentFemale(height, neck, waist, hip);
-        }
-        else
-        {
-            fatPercent = MathCoreWrapper.FatPercentMale(height, neck, waist);
-        }
 
-        if (fatPercent < 0)
-        {
-            ResultLabel.Text = LocalizationResourceManager.Instance["ErrorMeasurements"];
-            AdviceLabel.Text = "";
-            return;
+            double fatPercent;
+            double hip = 0;
+
+            if (isFemale)
+            {
+                if (!TryParseInput(HipEntry.Text, out hip))
+                {
+                    ResultLabel.Text = LocalizationResourceManager.Instance["ErrorEnterHip"];
+                    AdviceLabel.Text = "";
+                    return;
+                }
+                fatPercent = MathCoreWrapper.FatPercentFemale(height, neck, waist, hip);
+            }
+            else
+            {
+                fatPercent = MathCoreWrapper.FatPercentMale(height, neck, waist);
+            }
+
+            if (fatPercent < 0)
+            {
+                ResultLabel.Text = LocalizationResourceManager.Instance["ErrorMeasurements"];
+                AdviceLabel.Text = "";
+                return;
+            }
+
+            // Выводзім вынік на абранай мове
+            string format = LocalizationResourceManager.Instance["ResultFormat"];
+            ResultLabel.Text = string.Format(format, fatPercent);
+
+            double limit = isFemale ? 31.0 : 24.0;
+            if (fatPercent > limit)
+            {
+                AdviceLabel.Text = LocalizationResourceManager.Instance["AdviceReduce"];
+                AdviceLabel.TextColor = Colors.OrangeRed;
+            }
+            else
+            {
+                AdviceLabel.Text = LocalizationResourceManager.Instance["AdviceNormal"];
+                AdviceLabel.TextColor = Colors.Green;
+            }
+
+            // Захоўваем вынік у SQLite
+            var record = new MeasurementRecord
+            {
+                Date = DateTime.Now,
+                IsFemale = isFemale,
+                Height = height,
+                Neck = neck,
+                Waist = waist,
+                Hip = hip,
+                FatPercent = Math.Round(fatPercent, 1)
+            };
+
+            await _dbService.SaveMeasurementAsync(record);
         }
-
-        // Выводзім вынік на абранай мове
-        string format = LocalizationResourceManager.Instance["ResultFormat"];
-        ResultLabel.Text = string.Format(format, fatPercent);
-
-        double limit = isFemale ? 31.0 : 24.0;
-        if (fatPercent > limit)
+        finally
         {
-            AdviceLabel.Text = LocalizationResourceManager.Instance["AdviceReduce"];
-            AdviceLabel.TextColor = Colors.OrangeRed;
+            _isBusy = false;
         }
-        else
-        {
-            AdviceLabel.Text = LocalizationResourceManager.Instance["AdviceNormal"];
-            AdviceLabel.TextColor = Colors.Green;
-        }
-
-        // Захоўваем вынік у SQLite
-        var record = new MeasurementRecord
-        {
-            Date = DateTime.Now,
-            IsFemale = isFemale,
-            Height = height,
-            Neck = neck,
-            Waist = waist,
-            Hip = hip,
-            FatPercent = Math.Round(fatPercent, 1)
-        };
-
-        await _dbService.SaveMeasurementAsync(record);
     }
 }

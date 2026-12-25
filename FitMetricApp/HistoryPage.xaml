@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FitMetricApp"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"             
+             x:Class="FitMetricApp.HistoryPage">
+
+    <Grid RowDefinitions="Auto, 250, Auto, *" Padding="20" RowSpacing="15">
+
+        <Label Grid.Row="0" 
+               Text="{Binding [ChartTitle], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+               FontSize="20" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center" />
+
+        <!-- Графік працэнта тлушчу -->
+        <lvc:CartesianChart Grid.Row="1" x:Name="FatChart" />
+
+        <Label Grid.Row="2" 
+               Text="{Binding [HistoryTitle], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+               FontSize="18" 
+               FontAttributes="Bold" />
+
+        <!-- Спіс замераў з базы дадзеных -->
+        <CollectionView Grid.Row="3" x:Name="MeasurementsList">
+            <CollectionView.EmptyView>
+                <Label Text="{Binding [NoDataText], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center" 
+                       TextColor="Gray" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:MeasurementRecord">
+                    <Border StrokeShape="RoundRectangle 8" Stroke="LightGray" Padding="12" Margin="0,5">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}" FontSize="12" TextColor="Gray" />
+                                <Label Text="{Binding FatPercent, StringFormat='{0:F1}%'}" FontSize="18" FontAttributes="Bold" />
+                                <Label FontSize="13" TextColor="DimGray">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="H: " />
+                                            <Span Text="{Binding Height}" />
+                                            <Span Text=" | N: " />
+                                            <Span Text="{Binding Neck}" />
+                                            <Span Text=" | W: " />
+                                            <Span Text="{Binding Waist}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1" 
+                                    Text="✕" 
+                                    BackgroundColor="Transparent" 
+                                    TextColor="OrangeRed" 
+                                    FontSize="18"
+                                    Clicked="OnDeleteClicked" 
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

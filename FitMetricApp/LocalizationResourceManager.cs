@@ -1,6 +1,6 @@
-﻿using FitMetricApp.Strings;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Globalization;
+using FitMetricApp.Strings;
 
 namespace FitMetricApp;
 
@@ -10,11 +10,14 @@ public class LocalizationResourceManager : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
+    public CultureInfo CurrentCulture { get; private set; } = new CultureInfo("be");
+
     public string this[string resourceKey] =>
-        AppResources.ResourceManager.GetString(resourceKey, AppResources.Culture) ?? resourceKey;
+        AppResources.ResourceManager.GetString(resourceKey, CurrentCulture) ?? resourceKey;
 
     public void SetCulture(CultureInfo culture)
     {
+        CurrentCulture = culture;
         AppResources.Culture = culture;
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
     }
