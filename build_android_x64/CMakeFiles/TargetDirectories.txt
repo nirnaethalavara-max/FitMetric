@@ -1,0 +1,3 @@
+C:/Users/ekoha/FitMetricSol/build_android_x64/CMakeFiles/FitMetric.dir
+C:/Users/ekoha/FitMetricSol/build_android_x64/CMakeFiles/edit_cache.dir
+C:/Users/ekoha/FitMetricSol/build_android_x64/CMakeFiles/rebuild_cache.dir

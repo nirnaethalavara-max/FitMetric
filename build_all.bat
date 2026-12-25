@@ -7,7 +7,6 @@ for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio
 
 set "CMAKE_EXE=%VS_PATH%\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
 set "NINJA_EXE=%VS_PATH%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja\ninja.exe"
-set "NDK_PATH=C:\Program Files (x86)\Android\android-sdk\ndk"
 
 echo === 1. Building for Windows (x64) ===
 call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
@@ -15,17 +14,14 @@ call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
 "%CMAKE_EXE%" --build out/build/x64-release
 
 echo === 2. Checking Android NDK ===
-if not exist "%NDK_PATH%" (
+set "LATEST_NDK=C:\Program Files (x86)\Android\android-sdk\ndk-bundle"
+if not exist "%LATEST_NDK%" (
     echo [INFO] Android NDK not found. Skipping Android build.
     goto :done
 )
 
-for /f "delims=" %%i in ('dir /b /ad /o-n "%NDK_PATH%"') do (
-    set "LATEST_NDK=%NDK_PATH%\%%i"
-    goto :build_android
-)
+echo Found NDK: "%LATEST_NDK%"
 
-:build_android
 echo === 3. Building for Android (x86_64 and arm64-v8a) ===
 "%CMAKE_EXE%" -B build_android_x64 -G Ninja -DCMAKE_MAKE_PROGRAM="%NINJA_EXE%" -DCMAKE_TOOLCHAIN_FILE="%LATEST_NDK%\build\cmake\android.toolchain.cmake" -DANDROID_ABI=x86_64 -DANDROID_PLATFORM=android-24
 "%CMAKE_EXE%" --build build_android_x64

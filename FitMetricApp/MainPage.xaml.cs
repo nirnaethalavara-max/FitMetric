@@ -32,13 +32,31 @@ public partial class MainPage : ContentPage
         _isBelarusian = !_isBelarusian;
         var culture = new CultureInfo(_isBelarusian ? "be" : "en");
         LocalizationResourceManager.Instance.SetCulture(culture);
+        UpdatePickerItems();
 
-        // Перазагружаем AppShell, каб імгненна пераклаліся ўсе ўкладкі на Windows і Android
-        if (Application.Current?.Windows.Count > 0)
+        // Бяспечна абнаўляем назвы ўкладак без знішчэння акна праграмы
+        if (Shell.Current is AppShell appShell)
         {
-            Application.Current.Windows[0].Page = new AppShell();
+            foreach (var item in appShell.Items)
+            {
+                if (item is TabBar tabBar)
+                {
+                    foreach (var section in tabBar.Items)
+                    {
+                        if (section.CurrentItem?.Route == "MainPage")
+                            section.Title = LocalizationResourceManager.Instance["TabCalculator"];
+                        else if (section.CurrentItem?.Route == "HistoryPage")
+                            section.Title = LocalizationResourceManager.Instance["TabHistory"];
+                    }
+                }
+            }
         }
+
+        // Скідаем тэкст выніку пры змене мовы
+        ResultLabel.Text = LocalizationResourceManager.Instance["DefaultResult"];
+        AdviceLabel.Text = "";
     }
+
 
 
     private void OnGenderChanged(object? sender, EventArgs e)
