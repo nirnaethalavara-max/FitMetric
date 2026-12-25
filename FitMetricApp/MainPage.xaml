@@ -1,31 +1,44 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FitMetricApp"
              x:Class="FitMetricApp.MainPage">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="LanguageToolbarItem" Text="EN / BE" Clicked="OnLanguageClicked" />
+    </ContentPage.ToolbarItems>
 
     <ScrollView>
         <VerticalStackLayout Padding="25" Spacing="15">
 
-            <Label Text="Разлік працэнта тлушчу" 
+            <Label Text="{Binding [PageTitle], Source={x:Static local:LocalizationResourceManager.Instance}}" 
                    FontSize="24" 
                    FontAttributes="Bold" 
                    HorizontalOptions="Center" />
 
-            <Label Text="Ваш пол:" FontSize="16" />
+            <Label Text="{Binding [GenderLabel], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+                   FontSize="16" />
 
-            <Picker x:Name="GenderPicker" SelectedIndexChanged="OnGenderChanged">
-                <Picker.Items>
-                    <x:String>Мужчына</x:String>
-                    <x:String>Жанчына</x:String>
-                </Picker.Items>
-            </Picker>
+            <Picker x:Name="GenderPicker" SelectedIndexChanged="OnGenderChanged" />
 
-            <Entry x:Name="HeightEntry" Placeholder="Рост (см)" Keyboard="Numeric" />
-            <Entry x:Name="NeckEntry" Placeholder="Аб'ём шыі (см)" Keyboard="Numeric" />
-            <Entry x:Name="WaistEntry" Placeholder="Аб'ём таліі (см)" Keyboard="Numeric" />
-            <Entry x:Name="HipEntry" Placeholder="Аб'ём сцёгнаў (см)" Keyboard="Numeric" IsVisible="False" />
+            <Entry x:Name="HeightEntry" 
+                   Placeholder="{Binding [HeightPlaceholder], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+                   Keyboard="Numeric" />
 
-            <Button Text="Разлічыць" 
+            <Entry x:Name="NeckEntry" 
+                   Placeholder="{Binding [NeckPlaceholder], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+                   Keyboard="Numeric" />
+
+            <Entry x:Name="WaistEntry" 
+                   Placeholder="{Binding [WaistPlaceholder], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+                   Keyboard="Numeric" />
+
+            <Entry x:Name="HipEntry" 
+                   Placeholder="{Binding [HipPlaceholder], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+                   Keyboard="Numeric" 
+                   IsVisible="False" />
+
+            <Button Text="{Binding [CalculateButton], Source={x:Static local:LocalizationResourceManager.Instance}}" 
                     Clicked="OnCalculateClicked" 
                     HeightRequest="50" 
                     FontSize="18" 
@@ -37,7 +50,7 @@
                     Padding="20">
                 <VerticalStackLayout Spacing="8">
                     <Label x:Name="ResultLabel" 
-                           Text="Увядзіце дадзеныя і націсніце кнопку" 
+                           Text="{Binding [DefaultResult], Source={x:Static local:LocalizationResourceManager.Instance}}" 
                            FontSize="18" 
                            HorizontalOptions="Center" 
                            HorizontalTextAlignment="Center" />

@@ -4,10 +4,32 @@ namespace FitMetricApp;
 
 public partial class MainPage : ContentPage
 {
+    private bool _isBelarusian = true;
     public MainPage()
     {
         InitializeComponent();
         GenderPicker.SelectedIndex = 0; // Па змаўчанні абраны "Мужчына"
+    }
+
+    private void UpdatePickerItems()
+    {
+        int currentIndex = GenderPicker.SelectedIndex;
+        GenderPicker.Items.Clear();
+        GenderPicker.Items.Add(LocalizationResourceManager.Instance["Male"]);
+        GenderPicker.Items.Add(LocalizationResourceManager.Instance["Female"]);
+        GenderPicker.SelectedIndex = currentIndex >= 0 ? currentIndex : 0;
+    }
+
+    private void OnLanguageClicked(object? sender, EventArgs e)
+    {
+        _isBelarusian = !_isBelarusian;
+        var culture = new CultureInfo(_isBelarusian ? "be" : "en");
+        LocalizationResourceManager.Instance.SetCulture(culture);
+        UpdatePickerItems();
+
+        // Скідаем тэкст выніку пры змене мовы
+        ResultLabel.Text = LocalizationResourceManager.Instance["DefaultResult"];
+        AdviceLabel.Text = "";
     }
 
     // Паказваем або хаваем поле сцёгнаў пры змене полу
