@@ -5,10 +5,15 @@ namespace FitMetricApp;
 public partial class MainPage : ContentPage
 {
     private bool _isBelarusian = true;
+    private readonly DatabaseService _dbService = new();
+
     public MainPage()
     {
         InitializeComponent();
-        GenderPicker.SelectedIndex = 0; // Па змаўчанні абраны "Мужчына"
+
+        // Пры запуску ставім беларускую мову і запаўняем спіс полу
+        LocalizationResourceManager.Instance.SetCulture(new CultureInfo("be"));
+        UpdatePickerItems();
     }
 
     private void UpdatePickerItems()
@@ -32,14 +37,12 @@ public partial class MainPage : ContentPage
         AdviceLabel.Text = "";
     }
 
-    // Паказваем або хаваем поле сцёгнаў пры змене полу
     private void OnGenderChanged(object? sender, EventArgs e)
     {
         bool isFemale = GenderPicker.SelectedIndex == 1;
         HipEntry.IsVisible = isFemale;
     }
 
-    // Дапаможны метад для бяспечнага чытання лічбаў (працуе і з кропкай, і з коскай)
     private bool TryParseInput(string? text, out double value)
     {
         value = 0;
@@ -49,7 +52,7 @@ public partial class MainPage : ContentPage
         return double.TryParse(normalized, NumberStyles.Any, CultureInfo.InvariantCulture, out value);
     }
 
-    private void OnCalculateClicked(object? sender, EventArgs e)
+    private async void OnCalculateClicked(object? sender, EventArgs e)
     {
         bool isFemale = GenderPicker.SelectedIndex == 1;
 
@@ -57,18 +60,19 @@ public partial class MainPage : ContentPage
             !TryParseInput(NeckEntry.Text, out double neck) ||
             !TryParseInput(WaistEntry.Text, out double waist))
         {
-            ResultLabel.Text = "Калі ласка, увядзіце карэктныя лічбы!";
+            ResultLabel.Text = LocalizationResourceManager.Instance["ErrorInvalidInput"];
             AdviceLabel.Text = "";
             return;
         }
 
         double fatPercent;
+        double hip = 0;
 
         if (isFemale)
         {
-            if (!TryParseInput(HipEntry.Text, out double hip))
+            if (!TryParseInput(HipEntry.Text, out hip))
             {
-                ResultLabel.Text = "Увядзіце аб'ём сцёгнаў!";
+                ResultLabel.Text = LocalizationResourceManager.Instance["ErrorEnterHip"];
                 AdviceLabel.Text = "";
                 return;
             }
@@ -79,27 +83,41 @@ public partial class MainPage : ContentPage
             fatPercent = MathCoreWrapper.FatPercentMale(height, neck, waist);
         }
 
-        // Праверка на код памылкі -1.0, які вяртае наш C++ код
         if (fatPercent < 0)
         {
-            ResultLabel.Text = "Памылка ў замерах (талія павінна быць большая за шыю).";
+            ResultLabel.Text = LocalizationResourceManager.Instance["ErrorMeasurements"];
             AdviceLabel.Text = "";
             return;
         }
 
-        ResultLabel.Text = $"Ваш працэнт тлушчу: {fatPercent:F1}%";
+        // Выводзім вынік на абранай мове
+        string format = LocalizationResourceManager.Instance["ResultFormat"];
+        ResultLabel.Text = string.Format(format, fatPercent);
 
-        // Ацэнка выніку (парогі можна змяніць пад вашы патрабаванні)
         double limit = isFemale ? 31.0 : 24.0;
         if (fatPercent > limit)
         {
-            AdviceLabel.Text = "Рэкамендуецца знізіць вагу";
+            AdviceLabel.Text = LocalizationResourceManager.Instance["AdviceReduce"];
             AdviceLabel.TextColor = Colors.OrangeRed;
         }
         else
         {
-            AdviceLabel.Text = "Ваша форма ў межах нормы!";
+            AdviceLabel.Text = LocalizationResourceManager.Instance["AdviceNormal"];
             AdviceLabel.TextColor = Colors.Green;
         }
+
+        // Захоўваем вынік у SQLite
+        var record = new MeasurementRecord
+        {
+            Date = DateTime.Now,
+            IsFemale = isFemale,
+            Height = height,
+            Neck = neck,
+            Waist = waist,
+            Hip = hip,
+            FatPercent = Math.Round(fatPercent, 1)
+        };
+
+        await _dbService.SaveMeasurementAsync(record);
     }
 }
