@@ -88,7 +88,7 @@ namespace FitMetricApp.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Body Fat Dynamics (%).
+        ///   Looks up a localized string similar to Body Fat (%).
         /// </summary>
         public static string ChartTitle {
             get {
@@ -196,12 +196,13 @@ namespace FitMetricApp.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For an accurate body fat calculation, use a flexible measuring tape (all measurements are in centimeters):
+        ///   Looks up a localized string similar to 
+        ///Body Composition Assessment (U.S. Navy Method)
         ///
-        ///1. Height — measure without shoes, standing straight against a wall.
-        ///2. Neck — measure just below the larynx (Adam&apos;s apple), keeping the tape horizontal without compressing the skin.
-        ///3. Waist — for men at navel level, for women at the narrowest point (usually just above the navel). Do not pull your stomach in.
-        ///4. Hips (women only) — measure around the widest part of the buttocks, keeping the tape [rest of string was truncated]&quot;;.
+        ///This calculator uses an anthropometric formula developed by U.S. Navy researchers (Hodgdon and Beckett). Unlike the classic Body Mass Index (BMI), which only accounts for total weight and cannot distinguish between muscle and fat, this method estimates body fat percentage based on body proportions.
+        ///
+        ///Why it matters
+        ///• Objective progress tracking. During training, your weight might plateau as you gain muscle and lose fat. Circumference measurements reveal  [rest of string was truncated]&quot;;.
         /// </summary>
         public static string InstructionBody {
             get {

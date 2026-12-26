@@ -48,19 +48,7 @@ public partial class MainPage : ContentPage
         // Бяспечна абнаўляем назвы ўкладак без знішчэння акна праграмы
         if (Shell.Current is AppShell appShell)
         {
-            foreach (var item in appShell.Items)
-            {
-                if (item is TabBar tabBar)
-                {
-                    foreach (var section in tabBar.Items)
-                    {
-                        if (section.CurrentItem?.Route == "MainPage")
-                            section.Title = LocalizationResourceManager.Instance["TabCalculator"];
-                        else if (section.CurrentItem?.Route == "HistoryPage")
-                            section.Title = LocalizationResourceManager.Instance["TabHistory"];
-                    }
-                }
-            }
+            appShell.UpdateTabTitles();
         }
 
         // Скідаем тэкст выніку пры змене мовы

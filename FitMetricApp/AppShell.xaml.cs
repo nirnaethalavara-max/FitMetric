@@ -6,5 +6,12 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
         Routing.RegisterRoute(nameof(InstructionPage), typeof(InstructionPage));
+        UpdateTabTitles();
+    }
+
+    public void UpdateTabTitles()
+    {
+        CalculatorTab.Title = LocalizationResourceManager.Instance["TabCalculator"];
+        HistoryTab.Title = LocalizationResourceManager.Instance["TabHistory"];
     }
 }

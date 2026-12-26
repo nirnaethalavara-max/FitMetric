@@ -5,16 +5,16 @@
        BindingContext="{x:Static local:LocalizationResourceManager.Instance}"
        x:Class="FitMetricApp.AppShell">
 
-    <TabBar>
-        <ShellContent x:Name="CalculatorTab"
-                      Title="{Binding [TabCalculator]}"
-                      ContentTemplate="{DataTemplate local:MainPage}"
-                      Route="MainPage" />
+    <TabBar x:Name="MainTabBar">
+        <Tab x:Name="CalculatorTab" Title="{Binding [TabCalculator]}">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}"
+                          Route="MainPage" />
+        </Tab>
 
-        <ShellContent x:Name="HistoryTab"
-                      Title="{Binding [TabHistory]}"
-                      ContentTemplate="{DataTemplate local:HistoryPage}"
-                      Route="HistoryPage" />
+        <Tab x:Name="HistoryTab" Title="{Binding [TabHistory]}">
+            <ShellContent ContentTemplate="{DataTemplate local:HistoryPage}"
+                          Route="HistoryPage" />
+        </Tab>
     </TabBar>
 
 </Shell>

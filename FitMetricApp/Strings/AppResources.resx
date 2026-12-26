@@ -172,7 +172,7 @@
     <value>Progress &amp; History</value>
   </data>
 	<data name="ChartTitle" xml:space="preserve">
-    <value>Body Fat Dynamics (%)</value>
+    <value>Body Fat (%)</value>
   </data>
 	<data name="HistoryTitle" xml:space="preserve">
     <value>Measurement History</value>
@@ -199,12 +199,25 @@
     <value>Instructions</value>
   </data>
 	<data name="InstructionBody" xml:space="preserve">
-    <value>For an accurate body fat calculation, use a flexible measuring tape (all measurements are in centimeters):
+    <value>
+Body Composition Assessment (U.S. Navy Method)
 
-1. Height — measure without shoes, standing straight against a wall.
-2. Neck — measure just below the larynx (Adam's apple), keeping the tape horizontal without compressing the skin.
-3. Waist — for men at navel level, for women at the narrowest point (usually just above the navel). Do not pull your stomach in.
-4. Hips (women only) — measure around the widest part of the buttocks, keeping the tape level horizontally.</value>
+This calculator uses an anthropometric formula developed by U.S. Navy researchers (Hodgdon and Beckett). Unlike the classic Body Mass Index (BMI), which only accounts for total weight and cannot distinguish between muscle and fat, this method estimates body fat percentage based on body proportions.
+
+Why it matters
+• Objective progress tracking. During training, your weight might plateau as you gain muscle and lose fat. Circumference measurements reveal your real progress.
+• Health risk assessment. Monitoring waist circumference helps identify excess visceral fat early on.
+
+How to take accurate measurements
+
+For reliable results, use a flexible measuring tape. It should rest snugly against the skin without compressing it. Take all measurements in the morning on an empty stomach for consistency.
+
+1. Height. Measure standing straight without shoes, with your back and shoulders aligned.
+2. Neck. Place the tape just below the Adam's apple (larynx). Keep your shoulders down and neck muscles relaxed.
+3. Waist. Men should measure horizontally at navel level. Women should measure at the narrowest part of the torso (above the hip bones). Keep your stomach relaxed—do not suck it in or push it out.
+4. Hips (women only). Measure horizontally around the widest part of the buttocks with your feet together.
+
+Note: This method has an average margin of error of 3–4%. Do not use for medical diagnosis.</value>
   </data>
 
 
