@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"             
-       xmlns:local="clr-namespace:FitMetricApp"
-       BindingContext="{x:Static local:LocalizationResourceManager.Instance}"
+        xmlns:services="clr-namespace:FitMetricApp.Services"
+       xmlns:views="clr-namespace:FitMetricApp.Views"
+       BindingContext="{x:Static services:LocalizationResourceManager.Instance}"
        x:Class="FitMetricApp.AppShell">
 
     <TabBar x:Name="MainTabBar">
         <Tab x:Name="CalculatorTab" Title="{Binding [TabCalculator]}">
-            <ShellContent ContentTemplate="{DataTemplate local:MainPage}"
+            <ShellContent ContentTemplate="{DataTemplate views:MainPage}"
                           Route="MainPage" />
         </Tab>
 
         <Tab x:Name="HistoryTab" Title="{Binding [TabHistory]}">
-            <ShellContent ContentTemplate="{DataTemplate local:HistoryPage}"
+            <ShellContent ContentTemplate="{DataTemplate views:HistoryPage}"
                           Route="HistoryPage" />
         </Tab>
     </TabBar>
+
 
 </Shell>

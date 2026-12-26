@@ -1,6 +1,9 @@
-﻿using Microsoft.Extensions.Logging;
-using SkiaSharp.Views.Maui.Controls.Hosting;
+﻿using FitMetricApp.Services;
+using FitMetricApp.ViewModels;
+using FitMetricApp.Views;
 using LiveChartsCore.SkiaSharpView.Maui;
+using Microsoft.Extensions.Logging;
+using SkiaSharp.Views.Maui.Controls.Hosting;
 
 namespace FitMetricApp;
 
@@ -22,6 +25,20 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+
+        // Сэрвісы (адзін экзэмпляр на ўвесь час працы праграмы)
+        builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
+        builder.Services.AddSingleton<IFatCalculatorService, FatCalculatorService>();
+
+        // ViewModels
+        builder.Services.AddTransient<MainViewModel>();
+        builder.Services.AddTransient<HistoryViewModel>();
+        builder.Services.AddTransient<InstructionViewModel>();
+
+        // Views (старонкі)
+        builder.Services.AddTransient<MainPage>();
+        builder.Services.AddTransient<HistoryPage>();
+        builder.Services.AddTransient<InstructionPage>();
 
         return builder.Build();
     }

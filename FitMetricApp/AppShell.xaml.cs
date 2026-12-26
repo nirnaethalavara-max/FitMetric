@@ -1,4 +1,7 @@
-﻿namespace FitMetricApp;
+﻿using FitMetricApp.Services;
+using FitMetricApp.Views;
+
+namespace FitMetricApp;
 
 public partial class AppShell : Shell
 {
@@ -6,10 +9,12 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
         Routing.RegisterRoute(nameof(InstructionPage), typeof(InstructionPage));
+
+        LocalizationResourceManager.Instance.CultureChanged += (_, _) => UpdateTabTitles();
         UpdateTabTitles();
     }
 
-    public void UpdateTabTitles()
+    private void UpdateTabTitles()
     {
         CalculatorTab.Title = LocalizationResourceManager.Instance["TabCalculator"];
         HistoryTab.Title = LocalizationResourceManager.Instance["TabHistory"];

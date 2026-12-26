@@ -67,6 +67,7 @@
 		<PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.11" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.14" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
 	</ItemGroup>
 
 	<ItemGroup Condition="$(TargetFramework.Contains('-android'))">
@@ -100,13 +101,6 @@
 		</EmbeddedResource>
 	</ItemGroup>
 
-	<ItemGroup>
-		<MauiXaml Update="HistoryPage.xaml">
-			<Generator>MSBuild:Compile</Generator>
-		</MauiXaml>
-		<MauiXaml Update="InstructionPage.xaml">
-		  <Generator>MSBuild:Compile</Generator>
-		</MauiXaml>
-	</ItemGroup>
+	
 
 </Project>

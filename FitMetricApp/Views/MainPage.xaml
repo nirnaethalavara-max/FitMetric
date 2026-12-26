@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:FitMetricApp.Services"
+             xmlns:vm="clr-namespace:FitMetricApp.ViewModels"
+             x:Class="FitMetricApp.Views.MainPage"
+             x:DataType="vm:MainViewModel">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="?" Command="{Binding OpenInstructionCommand}" />
+        <ToolbarItem Text="EN / BE" Command="{Binding ToggleLanguageCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label Text="{Binding [PageTitle], Source={x:Static services:LocalizationResourceManager.Instance}, x:DataType=services:LocalizationResourceManager}" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <Label Text="{Binding [GenderLabel], Source={x:Static services:LocalizationResourceManager.Instance}, x:DataType=services:LocalizationResourceManager}" 
+                   FontSize="16" />
+
+            <Picker ItemsSource="{Binding Genders}" 
+                    SelectedIndex="{Binding SelectedGenderIndex}" />
+
+            <Entry Text="{Binding HeightText}" 
+                   Placeholder="{Binding [HeightPlaceholder], Source={x:Static services:LocalizationResourceManager.Instance}, x:DataType=services:LocalizationResourceManager}" 
+                   Keyboard="Numeric" />
+
+            <Entry Text="{Binding NeckText}" 
+                   Placeholder="{Binding [NeckPlaceholder], Source={x:Static services:LocalizationResourceManager.Instance}, x:DataType=services:LocalizationResourceManager}" 
+                   Keyboard="Numeric" />
+
+            <Entry Text="{Binding WaistText}" 
+                   Placeholder="{Binding [WaistPlaceholder], Source={x:Static services:LocalizationResourceManager.Instance}, x:DataType=services:LocalizationResourceManager}" 
+                   Keyboard="Numeric" />
+
+            <Entry Text="{Binding HipText}" 
+                   Placeholder="{Binding [HipPlaceholder], Source={x:Static services:LocalizationResourceManager.Instance}, x:DataType=services:LocalizationResourceManager}" 
+                   Keyboard="Numeric" 
+                   IsVisible="{Binding IsFemale}" />
+
+            <Button Text="{Binding [CalculateButton], Source={x:Static services:LocalizationResourceManager.Instance}, x:DataType=services:LocalizationResourceManager}" 
+                    Command="{Binding CalculateCommand}" 
+                    HeightRequest="50" 
+                    FontSize="18" 
+                    FontAttributes="Bold" />
+
+            <Border StrokeShape="RoundRectangle 12" 
+                    StrokeThickness="1" 
+                    Stroke="LightGray" 
+                    Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding ResultText}" 
+                           FontSize="18" 
+                           HorizontalOptions="Center" 
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding AdviceText}" 
+                           TextColor="{Binding AdviceColor}"
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center" 
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+
+</ContentPage>
