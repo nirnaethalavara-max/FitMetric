@@ -10,7 +10,11 @@ public class LocalizationResourceManager : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public CultureInfo CurrentCulture { get; private set; } = new CultureInfo("be");
+    public CultureInfo CurrentCulture { get; private set; } =
+    CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "be" or "ru"
+        ? new CultureInfo("be")
+        : new CultureInfo("en");
+
 
     public string this[string resourceKey] =>
         AppResources.ResourceManager.GetString(resourceKey, CurrentCulture) ?? resourceKey;

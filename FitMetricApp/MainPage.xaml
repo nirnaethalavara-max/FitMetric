@@ -5,6 +5,7 @@
              x:Class="FitMetricApp.MainPage">
 
     <ContentPage.ToolbarItems>
+        <ToolbarItem Text="?" Clicked="OnInstructionToolbarClicked" />
         <ToolbarItem x:Name="LanguageToolbarItem" Text="EN / BE" Clicked="OnLanguageClicked" />
     </ContentPage.ToolbarItems>
 

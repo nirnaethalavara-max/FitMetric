@@ -183,6 +183,30 @@
 	<data name="DeleteButton" xml:space="preserve">
     <value>Delete</value>
   </data>
+	<data name="WelcomeTitle" xml:space="preserve">
+    <value>Welcome to FitMetric</value>
+  </data>
+	<data name="WelcomeMessage" xml:space="preserve">
+    <value>Would you like to read the measurement instructions or go straight to the calculator?</value>
+  </data>
+	<data name="ReadInstructionBtn" xml:space="preserve">
+    <value>Read instructions</value>
+  </data>
+	<data name="GoToCalculatorBtn" xml:space="preserve">
+    <value>Go to calculator</value>
+  </data>
+	<data name="InstructionTitle" xml:space="preserve">
+    <value>Instructions</value>
+  </data>
+	<data name="InstructionBody" xml:space="preserve">
+    <value>For an accurate body fat calculation, use a flexible measuring tape (all measurements are in centimeters):
+
+1. Height — measure without shoes, standing straight against a wall.
+2. Neck — measure just below the larynx (Adam's apple), keeping the tape horizontal without compressing the skin.
+3. Waist — for men at navel level, for women at the narrowest point (usually just above the navel). Do not pull your stomach in.
+4. Hips (women only) — measure around the widest part of the buttocks, keeping the tape level horizontally.</value>
+  </data>
+
 
 
 </root>

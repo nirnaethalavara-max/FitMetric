@@ -914,23 +914,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\ekoha\\.nuget\\packages\\": {},
+    "C:\\Users\\User2\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ekoha\\FitMetricSol\\FitMetricTests\\FitMetricTests.csproj",
+      "projectUniqueName": "E:\\Projects\\FitMetric\\FitMetricTests\\FitMetricTests.csproj",
       "projectName": "FitMetricTests",
-      "projectPath": "C:\\Users\\ekoha\\FitMetricSol\\FitMetricTests\\FitMetricTests.csproj",
-      "packagesPath": "C:\\Users\\ekoha\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ekoha\\FitMetricSol\\FitMetricTests\\obj\\",
+      "projectPath": "E:\\Projects\\FitMetric\\FitMetricTests\\FitMetricTests.csproj",
+      "packagesPath": "C:\\Users\\User2\\.nuget\\packages\\",
+      "outputPath": "E:\\Projects\\FitMetric\\FitMetricTests\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\ekoha\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\User2\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -999,7 +999,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

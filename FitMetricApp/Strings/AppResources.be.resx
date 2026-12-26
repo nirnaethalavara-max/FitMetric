@@ -164,6 +164,30 @@
 	<data name="DeleteButton" xml:space="preserve">
     <value>Выдаліць</value>
   </data>
+	<data name="WelcomeTitle" xml:space="preserve">
+    <value>Вітаем у FitMetric</value>
+  </data>
+	<data name="WelcomeMessage" xml:space="preserve">
+    <value>Жадаеце прачытаць інструкцыю па правільным вымярэнні ці адразу перайсці да калькулятара?</value>
+  </data>
+	<data name="ReadInstructionBtn" xml:space="preserve">
+    <value>Прачытаць інструкцыю</value>
+  </data>
+	<data name="GoToCalculatorBtn" xml:space="preserve">
+    <value>Перайсці да калькулятара</value>
+  </data>
+	<data name="InstructionTitle" xml:space="preserve">
+    <value>Інструкцыя</value>
+  </data>
+	<data name="InstructionBody" xml:space="preserve">
+    <value>Для дакладнага разліку працэнта тлушчу выкарыстоўвайце гнуткую сантыметровую стужку (усе замеры робяцца ў сантыметрах):
+
+1. Рост — вымярайце без абутку, стоячы роўна ля сцяны.
+2. Шыя — замярайце крыху ніжэй кадыка, стужка павінна ляжаць гарызантальна, не сцягваючы скуру.
+3. Талія — для мужчын на ўзроўні пупка, для жанчын у самым вузкім месцы (звычайна крыху вышэй пупка). Не ўцягвайце жывот.
+4. Сцёгны (толькі для жанчын) — вымярайце па самай шырокай частцы ягадзіц, трымаючы стужку роўна гарызантальна.</value>
+  </data>
+
 
 
 </root>

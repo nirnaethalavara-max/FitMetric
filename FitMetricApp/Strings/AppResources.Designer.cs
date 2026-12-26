@@ -160,6 +160,15 @@ namespace FitMetricApp.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Go to calculator.
+        /// </summary>
+        public static string GoToCalculatorBtn {
+            get {
+                return ResourceManager.GetString("GoToCalculatorBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Height (cm).
         /// </summary>
         public static string HeightPlaceholder {
@@ -183,6 +192,29 @@ namespace FitMetricApp.Strings {
         public static string HistoryTitle {
             get {
                 return ResourceManager.GetString("HistoryTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For an accurate body fat calculation, use a flexible measuring tape (all measurements are in centimeters):
+        ///
+        ///1. Height — measure without shoes, standing straight against a wall.
+        ///2. Neck — measure just below the larynx (Adam&apos;s apple), keeping the tape horizontal without compressing the skin.
+        ///3. Waist — for men at navel level, for women at the narrowest point (usually just above the navel). Do not pull your stomach in.
+        ///4. Hips (women only) — measure around the widest part of the buttocks, keeping the tape [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string InstructionBody {
+            get {
+                return ResourceManager.GetString("InstructionBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Instructions.
+        /// </summary>
+        public static string InstructionTitle {
+            get {
+                return ResourceManager.GetString("InstructionTitle", resourceCulture);
             }
         }
         
@@ -223,6 +255,15 @@ namespace FitMetricApp.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Read instructions.
+        /// </summary>
+        public static string ReadInstructionBtn {
+            get {
+                return ResourceManager.GetString("ReadInstructionBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Your body fat percentage: {0:F1}%.
         /// </summary>
         public static string ResultFormat {
@@ -255,6 +296,24 @@ namespace FitMetricApp.Strings {
         public static string WaistPlaceholder {
             get {
                 return ResourceManager.GetString("WaistPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Would you like to read the measurement instructions or go straight to the calculator?.
+        /// </summary>
+        public static string WelcomeMessage {
+            get {
+                return ResourceManager.GetString("WelcomeMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Welcome to FitMetric.
+        /// </summary>
+        public static string WelcomeTitle {
+            get {
+                return ResourceManager.GetString("WelcomeTitle", resourceCulture);
             }
         }
     }

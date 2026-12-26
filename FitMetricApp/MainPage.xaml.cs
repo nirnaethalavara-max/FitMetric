@@ -7,6 +7,8 @@ public partial class MainPage : ContentPage
     private bool _isBelarusian = true;
     private bool _isBusy = false;
     private readonly DatabaseService _dbService = new();
+    private bool _isWelcomeShown = false;
+
 
     public MainPage()
     {
@@ -15,7 +17,16 @@ public partial class MainPage : ContentPage
         // Бярэм мову, якая зараз актыўная ў менеджары
         _isBelarusian = LocalizationResourceManager.Instance.CurrentCulture.TwoLetterISOLanguageName == "be";
         UpdatePickerItems();
+        // Падпісваемся на поўную загрузку старонкі ў візуальнае дрэва
+        this.Loaded += OnMainPageLoaded;
     }
+
+
+    private async void OnInstructionToolbarClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(InstructionPage));
+    }
+
 
 
     private void UpdatePickerItems()
@@ -153,4 +164,32 @@ public partial class MainPage : ContentPage
             _isBusy = false;
         }
     }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        // Абнаўляем спіс полу пры вяртанні са старонкі інструкцыі
+        _isBelarusian = LocalizationResourceManager.Instance.CurrentCulture.TwoLetterISOLanguageName == "be";
+        UpdatePickerItems();
+    }
+
+    private async void OnMainPageLoaded(object? sender, EventArgs e)
+    {
+        if (_isWelcomeShown) return;
+        _isWelcomeShown = true;
+
+        bool readInstruction = await DisplayAlertAsync(
+            "FitMetric",
+            "Жадаеце прачытаць інструкцыю?\nWould you like to read the instructions?",
+            "Інструкцыя / Instructions",
+            "Калькулятар / Calculator"
+        );
+
+        if (readInstruction)
+        {
+            await Shell.Current.GoToAsync(nameof(InstructionPage));
+        }
+    }
+
 }

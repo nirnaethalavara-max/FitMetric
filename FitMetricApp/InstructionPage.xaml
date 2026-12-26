@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitMetricApp.InstructionPage"
+             xmlns:local="clr-namespace:FitMetricApp"
+             Title="InstructionPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="EN / BE" Clicked="OnLanguageClicked" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label Text="{Binding [InstructionTitle], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <Border StrokeShape="RoundRectangle 12" 
+                    StrokeThickness="1" 
+                    Stroke="LightGray" 
+                    Padding="20">
+                <Label Text="{Binding [InstructionBody], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+                       FontSize="16" 
+                       LineHeight="1.3" />
+            </Border>
+
+            <Button Text="{Binding [GoToCalculatorBtn], Source={x:Static local:LocalizationResourceManager.Instance}}" 
+                    Clicked="OnBackToCalculatorClicked" 
+                    HeightRequest="50" 
+                    FontSize="18" 
+                    FontAttributes="Bold" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
