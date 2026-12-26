@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FitMetricTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6fea647300b47b937e15de0f3a31ab4900b9fbf0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c487930a5a819a0f6e1625db32f4554ccc168378")]
 [assembly: System.Reflection.AssemblyProductAttribute("FitMetricTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FitMetricTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

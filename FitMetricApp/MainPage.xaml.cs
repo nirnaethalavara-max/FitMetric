@@ -134,6 +134,7 @@ public partial class MainPage : ContentPage
             }
 
             // Захоўваем вынік у SQLite
+            // Захоўваем вынік у SQLite
             var record = new MeasurementRecord
             {
                 Date = DateTime.Now,
@@ -145,12 +146,34 @@ public partial class MainPage : ContentPage
                 FatPercent = Math.Round(fatPercent, 1)
             };
 
-            await _dbService.SaveMeasurementAsync(record);
+            bool isSaved = await _dbService.SaveMeasurementAsync(record);
+            if (!isSaved)
+            {
+                await DisplayAlertAsync(
+                    "FitMetric",
+                    _isBelarusian
+                        ? "Вынік разлічаны, але не ўдалося захаваць яго ў гісторыю."
+                        : "Result calculated, but failed to save to history.",
+                    "OK"
+                );
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Calculate Error]: {ex.Message}");
+            await DisplayAlertAsync(
+                "Error",
+                _isBelarusian
+                    ? "Адбылася нечаканая памылка пры разліку."
+                    : "An unexpected error occurred during calculation.",
+                "OK"
+            );
         }
         finally
         {
             _isBusy = false;
         }
+
     }
 
     protected override void OnAppearing()

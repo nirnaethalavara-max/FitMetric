@@ -22,38 +22,65 @@ public partial class HistoryPage : ContentPage
 
     private async Task LoadDataAsync()
     {
-        var records = await _dbService.GetMeasurementsAsync();
-
-        // Паказваем спіс (самыя новыя зверху)
-        MeasurementsList.ItemsSource = records.OrderByDescending(r => r.Date).ToList();
-
-        // Будуем лінейны графік (ад старых да новых)
-        var values = records.Select(r => r.FatPercent).ToArray();
-        var dates = records.Select(r => r.Date.ToString("dd.MM")).ToArray();
-
-        FatChart.Series = new ISeries[]
+        try
         {
-            new LineSeries<double>
+            var records = await _dbService.GetMeasurementsAsync();
+
+            // Паказваем спіс (самыя новыя зверху)
+            MeasurementsList.ItemsSource = records.OrderByDescending(r => r.Date).ToList();
+
+            // Будуем лінейны графік (ад старых да новых)
+            var values = records.Select(r => r.FatPercent).ToArray();
+            var dates = records.Select(r => r.Date.ToString("dd.MM")).ToArray();
+
+            FatChart.Series = new ISeries[]
             {
-                Values = values,
-                Name = "%",
-                Stroke = new SolidColorPaint(SKColors.DodgerBlue) { StrokeThickness = 3 },
-                GeometrySize = 10
-            }
-        };
+                new LineSeries<double>
+                {
+                    Values = values,
+                    Name = "%",
+                    Stroke = new SolidColorPaint(SKColors.DodgerBlue) { StrokeThickness = 3 },
+                    GeometrySize = 10
+                }
+            };
 
-        FatChart.XAxes = new Axis[]
+            FatChart.XAxes = new Axis[]
+            {
+                new Axis { Labels = dates }
+            };
+        }
+        catch (Exception ex)
         {
-            new Axis { Labels = dates }
-        };
+            System.Diagnostics.Debug.WriteLine($"[History Load Error]: {ex.Message}");
+        }
     }
 
     private async void OnDeleteClicked(object? sender, EventArgs e)
     {
-        if (sender is Button btn && btn.CommandParameter is MeasurementRecord record)
+        try
         {
-            await _dbService.DeleteMeasurementAsync(record);
-            await LoadDataAsync();
+            if (sender is Button btn && btn.CommandParameter is MeasurementRecord record)
+            {
+                bool deleted = await _dbService.DeleteMeasurementAsync(record);
+                if (deleted)
+                {
+                    await LoadDataAsync();
+                }
+                else
+                {
+                    bool isBe = LocalizationResourceManager.Instance.CurrentCulture.TwoLetterISOLanguageName == "be";
+                    await DisplayAlertAsync(
+                        "Error",
+                        isBe ? "Не ўдалося выдаліць запіс." : "Failed to delete record.",
+                        "OK"
+                    );
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Delete Error]: {ex.Message}");
         }
     }
+
 }

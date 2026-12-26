@@ -1,4 +1,5 @@
-﻿using SQLite;
+﻿using System.Diagnostics;
+using SQLite;
 
 namespace FitMetricApp;
 
@@ -6,7 +7,6 @@ public class DatabaseService
 {
     private SQLiteAsyncConnection? _database;
 
-    // Аўтаматычнае стварэнне файла БД і табліцы пры першым звароце
     private async Task InitAsync()
     {
         if (_database is not null)
@@ -17,26 +17,52 @@ public class DatabaseService
         await _database.CreateTableAsync<MeasurementRecord>();
     }
 
-    // Захаваць новы замер
-    public async Task<int> SaveMeasurementAsync(MeasurementRecord record)
+    // Захаваць новы замер (вяртае true, калі паспяхова)
+    public async Task<bool> SaveMeasurementAsync(MeasurementRecord record)
     {
-        await InitAsync();
-        return await _database!.InsertAsync(record);
+        try
+        {
+            await InitAsync();
+            await _database!.InsertAsync(record);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"[DB Error - Save]: {ex.Message}");
+            return false;
+        }
     }
 
-    // Атрымаць усе замеры (ад самых старых да новых — зручна для графіка)
+    // Атрымаць усе замеры (пры памылцы вяртае пусты спіс, каб не зламаць інтэрфейс)
     public async Task<List<MeasurementRecord>> GetMeasurementsAsync()
     {
-        await InitAsync();
-        return await _database!.Table<MeasurementRecord>()
-            .OrderBy(m => m.Date)
-            .ToListAsync();
+        try
+        {
+            await InitAsync();
+            return await _database!.Table<MeasurementRecord>()
+                .OrderBy(m => m.Date)
+                .ToListAsync();
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"[DB Error - Get]: {ex.Message}");
+            return new List<MeasurementRecord>();
+        }
     }
 
-    // Выдаліць замер (на выпадак памылковага ўводу)
-    public async Task<int> DeleteMeasurementAsync(MeasurementRecord record)
+    // Выдаліць замер (вяртае true, калі паспяхова)
+    public async Task<bool> DeleteMeasurementAsync(MeasurementRecord record)
     {
-        await InitAsync();
-        return await _database!.DeleteAsync(record);
+        try
+        {
+            await InitAsync();
+            await _database!.DeleteAsync(record);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"[DB Error - Delete]: {ex.Message}");
+            return false;
+        }
     }
 }
